@@ -1,0 +1,643 @@
+/* Basic Reset */
+* Nav bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links a {
+    /* Base button styles */
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease-in-out;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--primary-color);
+    border: 1px solid red;
+}
+
+.nav-links a:hover {
+    color: white;
+    background-color: var(--hover-color);
+    transform: translateY(-2px); /* A subtle lift on hover */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    border: 1px solid darkred;
+}
+
+/* Hamburger menu (hidden on desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #333;
+        flex-direction: column;
+        align-items: center;
+        display: none;
+    }
+
+    .nav-links a {
+        padding: 1rem 0;
+        width: 100%;
+        text-align: center;
+        border-top: 1px solid #444;
+        /* Revert styles for mobile view */
+        background-color: transparent;
+        border-radius: 0;
+        transform: none;
+        box-shadow: none;
+        color: white;
+    }
+
+    .nav-links a:hover {
+        background-color: #444;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+
+
+
+
+
+
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fdfaf5 0%, #fff8e1 50%, #f0f8f0 100%);
+    color: #2f4f2f;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Header with Reflective Logo Background */
+header {
+    text-align: center;
+    padding: 100px 20px;
+    background: 
+        linear-gradient(135deg, rgba(109, 191, 105, 0.85), rgba(247, 201, 72, 0.85)),
+        url('../images/logo.png') center/contain no-repeat,
+        linear-gradient(135deg, #6dbf69 0%, #a4d65e 25%, #f7c948 50%, #a4d65e 75%, #2f4f2f 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Reflective effect */
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5));
+    pointer-events: none;
+}
+
+header h1 {
+    font-family: 'Georgia', serif;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(45deg, #ffffff, #ffeb3b, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 1.4rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+    font-style: italic;
+}
+
+/* Navigation with 3D Effect */
+nav {
+    background: linear-gradient(145deg, #a4d65e, #8bc34a);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+    border-bottom: 4px solid #f7c948;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #2f4f2f;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(145deg, #ffffff, #f8ffed);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1), -5px -5px 15px rgba(255, 255, 255, 0.5);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* 3D border effect */
+nav a::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #6dbf69, #f7c948, #a4d65e);
+    border-radius: 32px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+nav a:hover::before {
+    opacity: 1;
+}
+
+nav a:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.2), -8px -8px 25px rgba(255, 255, 255, 0.6);
+    background: linear-gradient(145deg, #f7c948, #ffeb3b);
+    color: #2f4f2f;
+}
+
+/* Video Section */
+.video-container {
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    border-radius: 15px;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 4px solid #f7c948;
+    position: relative;
+}
+
+video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+/* Intro Section */
+.intro-section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+}
+
+.intro-section p {
+    line-height: 1.7;
+    font-size: 1.2rem;
+    background: linear-gradient(145deg, #ffffff, #f8f8f8);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #6dbf69;
+}
+
+/* Superfoods Grid Section */
+.superfoods-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f8f0 100%);
+    position: relative;
+}
+
+.superfoods-section h2 {
+    font-size: 2.8rem;
+    color: #6dbf69;
+    margin-bottom: 40px;
+    font-family: 'Georgia', serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.superfoods-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(to right, #6dbf69, #f7c948, #6dbf69);
+    border-radius: 2px;
+}
+
+.superfoods-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Superfood Cards with 3D Effects */
+.superfood-card {
+    width: 280px;
+    text-align: center;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 
+        10px 10px 25px rgba(0, 0, 0, 0.1),
+        -10px -10px 25px rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    overflow: hidden;
+}
+
+.superfood-card::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #6dbf69, #f7c948, #a4d65e, #ffeb3b);
+    border-radius: 23px;
+    z-index: -1;
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+.superfood-card:hover::before {
+    opacity: 1;
+    animation: borderGlow 3s infinite alternate;
+}
+
+@keyframes borderGlow {
+    0% {
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    100% {
+        filter: hue-rotate(45deg) brightness(1.2);
+    }
+}
+
+.superfood-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 
+        15px 15px 35px rgba(0, 0, 0, 0.15),
+        -15px -15px 35px rgba(255, 255, 255, 0.9);
+}
+
+/* Alternate background colors for cards */
+.superfood-card:nth-child(odd) {
+    background: linear-gradient(145deg, #eaf4ec, #d4ecd4);
+}
+
+.superfood-card:nth-child(even) {
+    background: linear-gradient(145deg, #fffce8, #fff4d4);
+}
+
+.superfood-card img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.superfood-card:hover img {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.superfood-card h3 {
+    color: #2f4f2f;
+    margin: 15px 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.superfood-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #3e4f3e;
+}
+
+/* Tips Section */
+.tips-section {
+    padding: 60px 20px;
+    background: linear-gradient(145deg, #fffbeb, #fff5d6);
+    text-align: center;
+    position: relative;
+}
+
+.tips-section h2 {
+    font-size: 2.5rem;
+    color: #2f4f2f;
+    margin-bottom: 30px;
+    font-family: 'Georgia', serif;
+}
+
+.tips-section ul {
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    list-style: none;
+    padding: 0;
+}
+
+.tips-section li {
+    margin-bottom: 20px;
+    padding: 15px 20px 15px 50px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+    border-left: 4px solid #f7c948;
+}
+
+.tips-section li::before {
+    content: '🌱';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+}
+
+.tips-section li:hover {
+    transform: translateX(10px);
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(145deg, #ffffff, #f8ffed);
+}
+
+/* African Superfoods Section */
+.african-section {
+    padding: 60px 20px;
+    background: linear-gradient(145deg, #e9f5eb, #d4ecd4);
+    text-align: center;
+    border-top: 4px solid #6dbf69;
+    position: relative;
+}
+
+.african-section h2 {
+    font-size: 2.5rem;
+    color: #6dbf69;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.african-section p {
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Pyramid Section */
+.pyramid-section {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fdfaf5 0%, #fff8e1 100%);
+}
+
+.pyramid-section img {
+    width: 80%;
+    max-width: 600px;
+    height: auto;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 4px solid #a4d65e;
+    transition: all 0.3s ease;
+}
+
+.pyramid-section img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.pyramid-section p {
+    max-width: 800px;
+    margin: 30px auto;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer - Green & Yellow GlowNatural Style */
+footer {
+  background: linear-gradient(135deg, #6dbf69 0%, #f7c948 100%);
+  color: #fff;
+  text-align: center;
+  padding: 50px 20px 30px;
+  position: relative;
+  overflow: hidden;
+  font-family: "Arial", sans-serif;
+  line-height: 1.6;
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #ffffff, #ffeb3b, #ffffff);
+}
+
+.footer-content,
+.footer-bottom {
+  max-width: 850px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.tagline-main {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.25);
+}
+
+.tagline-secondary {
+  font-size: 1rem;
+  margin-bottom: 18px;
+  font-style: italic;
+  opacity: 0.9;
+  color: #fff8dc; /* softer yellow text */
+}
+
+.contact-links,
+.social-links {
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+
+.contact-links a,
+.social-links a {
+  color: #2f4f2f; /* dark green links */
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  transition: all 0.3s ease;
+}
+
+.contact-links a:hover,
+.social-links a:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+  text-decoration: underline;
+}
+
+/* Instagram link override */
+.social-links a[href*="instagram"] {
+  color: #1e90ff; /* blue highlight for Instagram */
+  font-weight: bold;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  padding-top: 18px;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  color: #fefefe;
+}
+
+.footer-bottom p {
+  margin: 6px 0;
+}
+
+/* Floating animations (for superfood cards or extras) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.superfood-card {
+  animation: float 6s ease-in-out infinite;
+}
+
+.superfood-card:nth-child(2) { animation-delay: 0.5s; }
+.superfood-card:nth-child(3) { animation-delay: 1s; }
+.superfood-card:nth-child(4) { animation-delay: 1.5s; }
+.superfood-card:nth-child(5) { animation-delay: 2s; }
+.superfood-card:nth-child(6) { animation-delay: 2.5s; }
+.superfood-card:nth-child(7) { animation-delay: 3s; }
+.superfood-card:nth-child(8) { animation-delay: 3.5s; }
+.superfood-card:nth-child(9) { animation-delay: 4s; }
+.superfood-card:nth-child(10) { animation-delay: 4.5s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  footer {
+    padding: 35px 15px 20px;
+  }
+
+  .tagline-main {
+    font-size: 1.15rem;
+  }
+
+  .tagline-secondary {
+    font-size: 0.95rem;
+  }
+
+  .contact-links,
+  .social-links {
+    display: block;
+    margin: 12px 0;
+  }
+
+  .contact-links a,
+  .social-links a {
+    display: inline-block;
+    margin: 6px 5px;
+  }
+
+  .superfoods-grid {
+    gap: 20px;
+  }
+
+  .superfood-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tagline-main {
+    font-size: 1rem;
+  }
+
+  .tagline-secondary {
+    font-size: 0.9rem;
+  }
+}
